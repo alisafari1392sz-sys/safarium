@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تست میکروفون</title>
+<style>
+  body {
+    background: #1a1d27; color: #e8eaf0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100vh; gap: 20px;
+  }
+  button {
+    background: #5865f2; color: #fff; border: none;
+    border-radius: 12px; padding: 14px 28px;
+    font-size: 16px; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  #status { font-size: 14px; color: #8b8fa8; }
+  #log {
+    background: #22263a; border: 1px solid #2d3148;
+    border-radius: 10px; padding: 14px;
+    width: min(600px, 90vw); max-height: 200px;
+    overflow: auto; font-family: monospace; font-size: 12px;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+  <h1>تست میکروفون Safarium</h1>
+  <button id="btn">درخواست دسترسی به میکروفون</button>
+  <div id="status">آماده</div>
+  <div id="log"></div>
+
+<script>
+  const btn = document.getElementById("btn");
+  const status = document.getElementById("status");
+  const log = document.getElementById("log");
+
+  function addLog(msg) {
+    log.textContent += msg + "\n";
+    log.scrollTop = log.scrollHeight;
+  }
+
+  btn.addEventListener("click", async () => {
+    addLog("getUserMedia فراخوانی شد...");
+    status.textContent = "در حال درخواست...";
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      addLog("ERROR: getUserMedia در دسترس نیست");
+      status.textContent = "API موجود نیست";
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      addLog("SUCCESS: میکروفون در دسترس است");
+      status.textContent = "میکروفون فعال شد";
+      // توقف پس از ۲ ثانیه
+      setTimeout(() => {
+        stream.getTracks().forEach(t => t.stop());
+        addLog("میکروفون آزاد شد");
+      }, 2000);
+    } catch (err) {
+      addLog(`ERROR: ${err.name} — ${err.message}`);
+      status.textContent = "خطا: " + err.name;
+    }
+  });
+</script>
+</body>
+</html>
