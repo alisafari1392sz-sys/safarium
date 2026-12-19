@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safarium — مرورگر سبک‌وزن و شخصی‌سازی‌پذیر</title>
+<meta name="description" content="Safarium — مرورگر وب سبک‌وزن و شخصی‌سازی‌پذیر بر پایه PyQt6 و QtWebEngine (Chromium 130). رایگان، متن‌باز، امن.">
+<meta name="keywords" content="Safarium, browser, PyQt6, QtWebEngine, Chromium, Persian browser, مرورگر فارسی">
+<style>
+  :root {
+    --bg: #1a1d27;
+    --bg2: #22263a;
+    --bg3: #161927;
+    --fg: #e8eaf0;
+    --muted: #8b8fa8;
+    --accent: #5865f2;
+    --accent2: #7c5cff;
+    --border: #2d3148;
+    --green: #3fa86a;
+    --yellow: #e0c040;
+    --red: #e06040;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26, 29, 39, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 700;
+  }
+  .nav-brand .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--fg); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    text-align: center;
+    padding: 100px 20px 60px;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(88,101,242,0.15), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(124,92,255,0.12), transparent 40%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 760px; margin: 0 auto; }
+  .hero-logo {
+    font-size: 64px; font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .hero-logo span { color: var(--accent); }
+  .hero-tagline {
+    font-size: 20px; color: var(--muted);
+    margin-bottom: 30px;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-bottom: 36px;
+  }
+  .badge {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .badge strong { color: var(--fg); }
+  .hero-buttons {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 15px; font-weight: 600;
+    transition: transform .15s ease, box-shadow .15s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 4px 20px rgba(88,101,242,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(88,101,242,0.5); }
+  .btn-secondary {
+    background: var(--bg2); color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+  /* ---------- Sections ---------- */
+  section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 60px 20px;
+  }
+  .section-title {
+    font-size: 32px; font-weight: 700;
+    text-align: center; margin-bottom: 12px;
+  }
+  .section-subtitle {
+    text-align: center; color: var(--muted);
+    margin-bottom: 48px; font-size: 15px;
+  }
+
+  /* ---------- Features grid ---------- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .feature {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .feature:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+  .feature-icon {
+    font-size: 28px; margin-bottom: 12px;
+    display: block;
+  }
+  .feature h3 { font-size: 17px; margin-bottom: 8px; }
+  .feature p { font-size: 14px; color: var(--muted); }
+
+  /* ---------- Screenshots ---------- */
+  .screenshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .screenshot {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+  .screenshot-preview {
+    background: var(--bg3);
+    border-radius: 10px;
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .screenshot h4 { font-size: 14px; color: var(--fg); }
+
+  /* ---------- Shortcuts table ---------- */
+  .shortcuts-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .shortcuts-table th,
+  .shortcuts-table td {
+    padding: 12px 16px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+  .shortcuts-table th {
+    background: var(--bg3);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .shortcuts-table tr:last-child td { border-bottom: none; }
+  .shortcuts-table kbd {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* ---------- System req ---------- */
+  .req-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .req-table th,
+  .req-table td {
+    padding: 14px 18px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+  .req-table th { background: var(--bg3); color: var(--muted); }
+  .req-table tr:last-child td { border-bottom: none; }
+
+  /* ---------- Install steps ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .step {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .step h4 { font-size: 16px; margin-bottom: 6px; }
+  .step p { font-size: 13px; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--accent); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .hero-logo { font-size: 42px; }
+    .hero-tagline { font-size: 16px; }
+    .nav-links { display: none; }
+    .section-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="nav">
+    <div class="nav-brand">
+      <span class="dot"></span>
+      Safarium
+    </div>
+    <div class="nav-links">
+      <a href="#features">ویژگی‌ها</a>
+      <a href="#shortcuts">میانبرها</a>
+      <a href="#install">نصب</a>
+      <a href="https://github.com/alisafari1392sz-sys/safarium" target="_blank">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">Safar<span>ium</span></div>
+    <div class="hero-tagline">مرورگر وب سبک‌وزن و شخصی‌سازی‌پذیر</div>
+    <div class="hero-badges">
+      <span class="badge">هسته <strong>Chromium 130</strong></span>
+      <span class="badge">زبان <strong>Python + PyQt6</strong></span>
+      <span class="badge">رمزنگاری <strong>AES-256-GCM</strong></span>
+      <span class="badge">مجوز <strong>MIT</strong></span>
+    </div>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="https://github.com/alisafari1392sz-sys/safarium/releases/latest" target="_blank">
+        ⬇ دانلود نسخه بتا
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/alisafari1392sz-sys/safarium" target="_blank">
+        ⭐ ستاره در GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <h2 class="section-title">✨ ویژگی‌ها</h2>
+  <p class="section-subtitle">هر چیزی که برای یک مرورگر مدرن و شخصی نیاز دارید</p>
+
+  <div class="features">
+    <div class="feature">
+      <span class="feature-icon">🗂️</span>
+      <h3>چند تب پیشرفته</h3>
+      <p>تب‌های قابل جابه‌جایی، بستن، بازکردن مجدد و بازیابی خودکار جلسه.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🎨</span>
+      <h3>۵ تم آماده</h3>
+      <p>تیره، روشن، نیمه‌شب، جنگل و غروب — با صفحه شروع هماهنگ.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🔐</span>
+      <h3>رمزنگاری AES-256-GCM</h3>
+      <p>رمزهای عبور با PBKDF2 (۲۰۰٬۰۰۰ تکرار) و AES-GCM رمزنگاری می‌شوند.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🛡️</span>
+      <h3>مسدودکننده تبلیغات</h3>
+      <p>پشتیبانی از EasyList + دامنه‌های تبلیغاتی پیش‌فرض.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🎤</span>
+      <h3>مدیریت مجوزها</h3>
+      <p>دوربین، میکروفون و اشتراک صفحه با دیالوگ انتخاب دستگاه.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">📥</span>
+      <h3>مدیریت دانلود</h3>
+      <p>نمایش پیشرفت زنده، ذخیره در مسیر دلخواه، پشتیبانی از حالت ناشناس.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🕶️</span>
+      <h3>حالت ناشناس</h3>
+      <p>پروفایل موقت بدون ذخیره تاریخچه، کوکی یا رمز عبور.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🔖</span>
+      <h3>بوکمارک و تاریخچه</h3>
+      <p>ذخیره در JSON، جستجوی سریع، پاک کردن با یک کلیک.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">⌨️</span>
+      <h3>میانبرهای کامل</h3>
+      <p>Ctrl+T/W/L/R/D/H/J/F/P/S، F5، F11، Alt+←/→ و بیشتر.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHORTCUTS ================= -->
+<section id="shortcuts">
+  <h2 class="section-title">⌨️ میانبرهای صفحه کلید</h2>
+  <p class="section-subtitle">ناوبری سریع بدون نیاز به ماوس</p>
+
+  <table class="shortcuts-table">
+    <thead>
+      <tr><th>میانبر</th><th>عملکرد</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>T</kbd></td><td>تب جدید</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>W</kbd></td><td>بستن تب فعلی</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>بازکردن تب بسته‌شده</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>L</kbd></td><td>تمرکز روی نوار آدرس</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>R</kbd> / <kbd>F5</kbd></td><td>بارگذاری مجدد</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>افزودن بوکمارک</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>H</kbd></td><td>تاریخچه</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td>دانلودها</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>جستجو در صفحه</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>چاپ صفحه</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>ذخیره صفحه</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>بزرگ‌نمایی</td></tr>
+      <tr><td><kbd>F11</kbd></td><td>تمام‌صفحه</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd></td><td>عقب / جلو</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section id="install">
+  <h2 class="section-title">📥 نصب</h2>
+  <p class="section-subtitle">در سه مرحله ساده Safarium را نصب کنید</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">۱</div>
+      <h4>دانلود نصب‌کننده</h4>
+      <p>فایل <code>Safarium-Setup.exe</code> را از صفحه Releases دانلود کنید.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">۲</div>
+      <h4>اجرای نصب‌کننده</h4>
+      <p>مراحل نصب را دنبال کنید. مسیر پیش‌فرض Program Files است.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">۳</div>
+      <h4>اجرا</h4>
+      <p>Safarium را از منوی Start یا دسکتاپ اجرا کنید و لذت ببرید!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM REQUIREMENTS ================= -->
+<section>
+  <h2 class="section-title">💻 پیش‌نیازهای سیستم</h2>
+  <p class="section-subtitle">حداقل مشخصات برای اجرای روان</p>
+
+  <table class="req-table">
+    <thead>
+      <tr><th>مورد</th><th>حداقل</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>سیستم‌عامل</td><td>Windows 10/11 (64-bit)</td></tr>
+      <tr><td>حافظه (RAM)</td><td>256 MB</td></tr>
+      <tr><td>فضای دیسک</td><td>600 MB</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>Safarium — مرورگر سبک‌وزن و شخصی‌سازی‌پذیر</p>
+  <p style="margin-top: 8px;">
+    مجوز MIT • ساخته‌شده با ❤️ در ایران •
+    <a href="https://github.com/alisafari1392sz-sys/safarium" target="_blank">GitHub</a>
+  </p>
+</footer>
+
+</body>
+</html>
