@@ -3,9 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safarium — مرورگر سبک‌وزن و شخصی‌سازی‌پذیر</title>
-<meta name="description" content="Safarium — مرورگر وب سبک‌وزن و شخصی‌سازی‌پذیر بر پایه PyQt6 و QtWebEngine (Chromium 130). رایگان، متن‌باز، امن.">
-<meta name="keywords" content="Safarium, browser, PyQt6, QtWebEngine, Chromium, Persian browser, مرورگر فارسی">
+<title>Safarium — مرورگر وب سبک‌وزن و شخصی‌سازی‌پذیر</title>
+<meta name="description" content="Safarium — مرورگر وب سبک‌وزن و شخصی‌سازی‌پذیر بر پایه PyQt6 و QtWebEngine (Chromium 130). رایگان، متن‌باز، امن. ساخته‌شده در ایران.">
+<meta name="keywords" content="Safarium, browser, PyQt6, QtWebEngine, Chromium, Persian browser, مرورگر فارسی, مرورگر سبک, مرورگر متن‌باز">
+<meta name="author" content="alisafari1392sz-sys">
+<meta name="google-site-verification" content="IU2Px9wF7ptXNga18EUVNKdnjNrTgiqFhSa9us5amsM" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Safarium — مرورگر وب سبک‌وزن و شخصی‌سازی‌پذیر">
+<meta property="og:description" content="مرورگر وب سبک‌وزن بر پایه PyQt6 و QtWebEngine (Chromium 130). رایگان، متن‌باز، امن.">
+<meta property="og:url" content="https://alisafari1392sz-sys.github.io/safarium/">
+<meta property="og:image" content="https://alisafari1392sz-sys.github.io/safarium/icon.ico">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safarium — مرورگر وب سبک‌وزن">
+<meta name="twitter:description" content="مرورگر وب سبک‌وزن بر پایه PyQt6 و QtWebEngine (Chromium 130).">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Safarium",
+  "applicationCategory": "WebBrowser",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "مرورگر وب سبک‌وزن و شخصی‌سازی‌پذیر بر پایه PyQt6 و QtWebEngine",
+  "url": "https://alisafari1392sz-sys.github.io/safarium/",
+  "downloadUrl": "https://github.com/alisafari1392sz-sys/safarium/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Person",
+    "name": "alisafari1392sz-sys",
+    "url": "https://github.com/alisafari1392sz-sys"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <style>
   :root {
     --bg: #1a1d27;
@@ -20,6 +60,14 @@
     --yellow: #e0c040;
     --red: #e06040;
   }
+  [data-theme="light"] {
+    --bg: #f5f6fa;
+    --bg2: #ffffff;
+    --bg3: #e8eaf0;
+    --fg: #1a1d27;
+    --muted: #5a5f75;
+    --border: #d0d4e0;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
@@ -28,9 +76,17 @@
     font-family: 'Segoe UI', Tahoma, sans-serif;
     line-height: 1.8;
     overflow-x: hidden;
+    transition: background .3s, color .3s;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  code {
+    background: var(--bg3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+  }
 
   /* ---------- Header ---------- */
   header {
@@ -38,7 +94,9 @@
     background: rgba(26, 29, 39, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
+    transition: background .3s;
   }
+  [data-theme="light"] header { background: rgba(245, 246, 250, 0.92); }
   .nav {
     max-width: 1100px; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between;
@@ -52,24 +110,43 @@
     width: 12px; height: 12px; border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2s infinite;
   }
-  .nav-links { display: flex; gap: 20px; font-size: 14px; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 12px var(--accent); }
+    50% { box-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent); }
+  }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; align-items: center; }
   .nav-links a { color: var(--muted); }
   .nav-links a:hover { color: var(--fg); text-decoration: none; }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border);
+    border-radius: 50%; width: 34px; height: 34px;
+    cursor: pointer; color: var(--fg); font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
 
   /* ---------- Hero ---------- */
   .hero {
     text-align: center;
     padding: 100px 20px 60px;
     position: relative;
+    overflow: hidden;
   }
   .hero::before {
     content: '';
     position: absolute; inset: 0;
     background:
-      radial-gradient(circle at 20% 20%, rgba(88,101,242,0.15), transparent 40%),
-      radial-gradient(circle at 80% 60%, rgba(124,92,255,0.12), transparent 40%);
+      radial-gradient(circle at 20% 20%, rgba(88,101,242,0.18), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(124,92,255,0.14), transparent 40%);
     pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
   .hero-content { position: relative; max-width: 760px; margin: 0 auto; }
   .hero-logo {
@@ -119,6 +196,30 @@
   }
   .btn-secondary:hover { transform: translateY(-2px); border-color: var(--accent); }
 
+  /* ---------- Stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    max-width: 800px;
+    margin: 40px auto 0;
+  }
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 28px; font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 12px; color: var(--muted);
+    margin-top: 4px;
+  }
+
   /* ---------- Sections ---------- */
   section {
     max-width: 1100px; margin: 0 auto;
@@ -160,7 +261,7 @@
   /* ---------- Screenshots ---------- */
   .screenshots {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
   }
   .screenshot {
@@ -169,17 +270,50 @@
     border-radius: 16px;
     padding: 16px;
     text-align: center;
+    transition: transform .15s ease;
   }
+  .screenshot:hover { transform: translateY(-4px); }
   .screenshot-preview {
     background: var(--bg3);
     border-radius: 10px;
     height: 180px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
     color: var(--muted);
     font-size: 13px;
     margin-bottom: 12px;
+    border: 1px dashed var(--border);
+    gap: 8px;
   }
+  .screenshot-preview .icon { font-size: 36px; }
   .screenshot h4 { font-size: 14px; color: var(--fg); }
+
+  /* ---------- Comparison table ---------- */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 14px 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table th {
+    background: var(--bg3);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .compare-table td:first-child { text-align: right; font-weight: 600; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .yes { color: var(--green); font-size: 18px; }
+  .compare-table .no { color: var(--red); font-size: 18px; }
+  .compare-table .partial { color: var(--yellow); font-size: 18px; }
 
   /* ---------- Shortcuts table ---------- */
   .shortcuts-table {
@@ -213,23 +347,75 @@
     color: var(--accent);
   }
 
-  /* ---------- System req ---------- */
-  .req-table {
-    width: 100%;
-    border-collapse: collapse;
+  /* ---------- Roadmap ---------- */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .roadmap-item {
     background: var(--bg2);
     border: 1px solid var(--border);
     border-radius: 16px;
+    padding: 20px;
+    display: flex; gap: 14px;
+    align-items: flex-start;
+  }
+  .roadmap-icon {
+    font-size: 22px; flex-shrink: 0;
+  }
+  .roadmap-text h4 { font-size: 15px; margin-bottom: 4px; }
+  .roadmap-text p { font-size: 13px; color: var(--muted); }
+  .roadmap-status {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+  .status-done { background: rgba(63,168,106,0.2); color: var(--green); }
+  .status-progress { background: rgba(224,192,64,0.2); color: var(--yellow); }
+  .status-planned { background: rgba(139,143,168,0.2); color: var(--muted); }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
     overflow: hidden;
   }
-  .req-table th,
-  .req-table td {
-    padding: 14px 18px;
-    text-align: right;
-    border-bottom: 1px solid var(--border);
+  .faq-item summary {
+    padding: 16px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  .req-table th { background: var(--bg3); color: var(--muted); }
-  .req-table tr:last-child td { border-bottom: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '＋';
+    font-size: 18px;
+    color: var(--accent);
+    transition: transform .2s;
+  }
+  .faq-item[open] summary::after {
+    content: '－';
+  }
+  .faq-item p {
+    padding: 0 20px 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
 
   /* ---------- Install steps ---------- */
   .steps {
@@ -256,6 +442,43 @@
   .step h4 { font-size: 16px; margin-bottom: 6px; }
   .step p { font-size: 13px; color: var(--muted); }
 
+  /* ---------- System req ---------- */
+  .req-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .req-table th,
+  .req-table td {
+    padding: 14px 18px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+  .req-table th { background: var(--bg3); color: var(--muted); }
+  .req-table tr:last-child td { border-bottom: none; }
+
+  /* ---------- Contributors ---------- */
+  .contributors {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center;
+  }
+  .contributor {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    transition: border-color .2s, color .2s;
+  }
+  .contributor:hover {
+    border-color: var(--accent);
+    color: var(--fg);
+  }
+
   /* ---------- Footer ---------- */
   footer {
     border-top: 1px solid var(--border);
@@ -265,6 +488,33 @@
     font-size: 13px;
   }
   footer a { color: var(--accent); }
+  .footer-links {
+    display: flex; flex-wrap: wrap; gap: 20px;
+    justify-content: center; margin: 16px 0;
+  }
+
+  /* ---------- Back to top ---------- */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px; left: 24px;
+    width: 44px; height: 44px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 16px rgba(88,101,242,0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 50;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .back-to-top:hover { transform: translateY(-3px); }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 640px) {
@@ -272,6 +522,8 @@
     .hero-tagline { font-size: 16px; }
     .nav-links { display: none; }
     .section-title { font-size: 26px; }
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 10px 8px; }
   }
 </style>
 </head>
@@ -286,9 +538,13 @@
     </div>
     <div class="nav-links">
       <a href="#features">ویژگی‌ها</a>
+      <a href="#screenshots">تصاویر</a>
+      <a href="#compare">مقایسه</a>
       <a href="#shortcuts">میانبرها</a>
-      <a href="#install">نصب</a>
+      <a href="#roadmap">نقشه راه</a>
+      <a href="#faq">سوالات</a>
       <a href="https://github.com/alisafari1392sz-sys/safarium" target="_blank">GitHub</a>
+      <button class="theme-toggle" id="themeToggle" title="تغییر تم">🌙</button>
     </div>
   </div>
 </header>
@@ -311,6 +567,25 @@
       <a class="btn btn-secondary" href="https://github.com/alisafari1392sz-sys/safarium" target="_blank">
         ⭐ ستاره در GitHub
       </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">130</div>
+        <div class="stat-label">Chromium</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">۵</div>
+        <div class="stat-label">تم آماده</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">۲۰۰K</div>
+        <div class="stat-label">PBKDF2 تکرار</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">MIT</div>
+        <div class="stat-label">مجوز</div>
+      </div>
     </div>
   </div>
 </section>
@@ -369,6 +644,110 @@
   </div>
 </section>
 
+<!-- ================= SCREENSHOTS ================= -->
+<section id="screenshots">
+  <h2 class="section-title">🖼️ تصاویر</h2>
+  <p class="section-subtitle">نگاهی به ظاهر Safarium</p>
+
+  <div class="screenshots">
+    <div class="screenshot">
+      <div class="screenshot-preview">
+        <span class="icon">🏠</span>
+        <span>صفحه شروع</span>
+      </div>
+      <h4>صفحه شروع سفارشی</h4>
+    </div>
+    <div class="screenshot">
+      <div class="screenshot-preview">
+        <span class="icon">🌙</span>
+        <span>تم تیره</span>
+      </div>
+      <h4>تم تیره</h4>
+    </div>
+    <div class="screenshot">
+      <div class="screenshot-preview">
+        <span class="icon">☀️</span>
+        <span>تم روشن</span>
+      </div>
+      <h4>تم روشن</h4>
+    </div>
+    <div class="screenshot">
+      <div class="screenshot-preview">
+        <span class="icon">⚙️</span>
+        <span>تنظیمات</span>
+      </div>
+      <h4>دیالوگ تنظیمات</h4>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare">
+  <h2 class="section-title">⚖️ مقایسه</h2>
+  <p class="section-subtitle">Safarium در برابر مرورگرهای دیگر</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>ویژگی</th>
+        <th>Safarium</th>
+        <th>Chrome</th>
+        <th>Firefox</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>هسته مدرن</td>
+        <td class="yes">✓</td>
+        <td class="yes">✓</td>
+        <td class="yes">✓</td>
+      </tr>
+      <tr>
+        <td>مصرف حافظه کم</td>
+        <td class="yes">✓</td>
+        <td class="no">✗</td>
+        <td class="partial">~</td>
+      </tr>
+      <tr>
+        <td>بدون تله‌متری</td>
+        <td class="yes">✓</td>
+        <td class="no">✗</td>
+        <td class="partial">~</td>
+      </tr>
+      <tr>
+        <td>مسدودکننده تبلیغات داخلی</td>
+        <td class="yes">✓</td>
+        <td class="no">✗</td>
+        <td class="no">✗</td>
+      </tr>
+      <tr>
+        <td>شخصی‌سازی کامل</td>
+        <td class="yes">✓</td>
+        <td class="no">✗</td>
+        <td class="partial">~</td>
+      </tr>
+      <tr>
+        <td>متن‌باز</td>
+        <td class="yes">✓</td>
+        <td class="no">✗</td>
+        <td class="yes">✓</td>
+      </tr>
+      <tr>
+        <td>حالت ناشناس</td>
+        <td class="yes">✓</td>
+        <td class="yes">✓</td>
+        <td class="yes">✓</td>
+      </tr>
+      <tr>
+        <td>رمزنگاری AES-256-GCM</td>
+        <td class="yes">✓</td>
+        <td class="partial">~</td>
+        <td class="yes">✓</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
 <!-- ================= SHORTCUTS ================= -->
 <section id="shortcuts">
   <h2 class="section-title">⌨️ میانبرهای صفحه کلید</h2>
@@ -395,6 +774,96 @@
       <tr><td><kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd></td><td>عقب / جلو</td></tr>
     </tbody>
   </table>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap">
+  <h2 class="section-title">🗺️ نقشه راه</h2>
+  <p class="section-subtitle">قابلیت‌های آینده Safarium</p>
+
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🔑</div>
+      <div class="roadmap-text">
+        <h4>رفع ذخیره رمز در سایت‌های React</h4>
+        <p>بهبود تشخیص فرم‌های غیراستاندارد</p>
+        <span class="roadmap-status status-progress">در حال انجام</span>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">📑</div>
+      <div class="roadmap-text">
+        <h4>گروه‌بندی تب‌ها</h4>
+        <p>سازماندهی تب‌های باز در گروه‌های مجزا</p>
+        <span class="roadmap-status status-planned">برنامه‌ریزی‌شده</span>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">📖</div>
+      <div class="roadmap-text">
+        <h4>حالت خواندن</h4>
+        <p>نمایش ساده‌شده صفحات برای مطالعه</p>
+        <span class="roadmap-status status-planned">برنامه‌ریزی‌شده</span>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🌐</div>
+      <div class="roadmap-text">
+        <h4>ترجمه صفحه</h4>
+        <p>ترجمه خودکار صفحات وب</p>
+        <span class="roadmap-status status-planned">برنامه‌ریزی‌شده</span>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">📦</div>
+      <div class="roadmap-text">
+        <h4>بسته‌بندی PyInstaller + Inno Setup</h4>
+        <p>نصب‌کننده رسمی برای توزیع</p>
+        <span class="roadmap-status status-done">تکمیل‌شده</span>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🔍</div>
+      <div class="roadmap-text">
+        <h4>موتور جستجوی بومی ایرانی</h4>
+        <p>یکپارچه‌سازی گردو/ذره‌بین</p>
+        <span class="roadmap-status status-planned">برنامه‌ریزی‌شده</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <h2 class="section-title">❓ پرسش‌های متداول</h2>
+  <p class="section-subtitle">پاسخ سوالات رایج</p>
+
+  <div class="faq">
+    <details class="faq-item">
+      <summary>Safarium چیست؟</summary>
+      <p>Safarium یک مرورگر وب سبک‌وزن و متن‌باز است که با Python و PyQt6 ساخته شده و از هسته Chromium 130 (از طریق QtWebEngine) استفاده می‌کند.</p>
+    </details>
+    <details class="faq-item">
+      <summary>آیا Safarium رایگان است؟</summary>
+      <p>بله، Safarium کاملاً رایگان و متن‌باز است و تحت مجوز MIT منتشر می‌شود.</p>
+    </details>
+    <details class="faq-item">
+      <summary>آیا Safarium با Safari اپل ارتباطی دارد؟</summary>
+      <p>خیر. Safarium یک پروژه مستقل است و هیچ ارتباطی با مرورگر Safari اپل ندارد. نام آن از «safari» (سفر) الهام گرفته شده است.</p>
+    </details>
+    <details class="faq-item">
+      <summary>چرا مصرف حافظه Safarium کمتر از Chrome است؟</summary>
+      <p>Safarium بسیاری از سرویس‌های پس‌زمینه Chrome را حذف کرده و فقط هسته اصلی را نگه داشته است. تست‌ها نشان می‌دهند با ۱۰ تب باز، Safarium حدود ۲۰۰ مگابایت حافظه مصرف می‌کند در حالی که Chrome حدود ۶۱۲ مگابایت مصرف می‌کند.</p>
+    </details>
+    <details class="faq-item">
+      <summary>آیا Safarium از میکروفون و دوربین پشتیبانی می‌کند؟</summary>
+      <p>بله، Safarium از WebRTC پشتیبانی می‌کند و مدیریت مجوز دوربین/میکروفون/اشتراک صفحه با دیالوگ انتخاب دستگاه را ارائه می‌دهد.</p>
+    </details>
+    <details class="faq-item">
+      <summary>چطور می‌توانم مشارکت کنم؟</summary>
+      <p>می‌توانید در GitHub Issues گزارش باگ دهید، Pull Request ارسال کنید، یا به دوستانتان معرفی کنید. هر مشارکتی ارزشمند است!</p>
+    </details>
+  </div>
 </section>
 
 <!-- ================= INSTALL ================= -->
@@ -438,14 +907,73 @@
   </table>
 </section>
 
+<!-- ================= CONTRIBUTORS ================= -->
+<section>
+  <h2 class="section-title">🤝 مشارکت‌کنندگان</h2>
+  <p class="section-subtitle">کسانی که به Safarium کمک کردند</p>
+
+  <div class="contributors">
+    <a class="contributor" href="https://github.com/alisafari1392sz-sys" target="_blank">@alisafari1392sz-sys</a>
+    <span class="contributor">و همه تست‌کنندگان بتا 💙</span>
+  </div>
+</section>
+
 <!-- ================= FOOTER ================= -->
 <footer>
   <p>Safarium — مرورگر سبک‌وزن و شخصی‌سازی‌پذیر</p>
-  <p style="margin-top: 8px;">
-    مجوز MIT • ساخته‌شده با ❤️ در ایران •
+  <div class="footer-links">
     <a href="https://github.com/alisafari1392sz-sys/safarium" target="_blank">GitHub</a>
+    <a href="https://github.com/alisafari1392sz-sys/safarium/issues" target="_blank">Issues</a>
+    <a href="https://github.com/alisafari1392sz-sys/safarium/releases" target="_blank">Releases</a>
+    <a href="https://github.com/alisafari1392sz-sys/safarium/blob/main/LICENSE" target="_blank">License</a>
+  </div>
+  <p>
+    مجوز MIT • ساخته‌شده با ❤️ در ایران
   </p>
 </footer>
+
+<button class="back-to-top" id="backToTop" title="بازگشت به بالا">↑</button>
+
+<script>
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const savedTheme = localStorage.getItem('safarium-theme') || 'dark';
+  html.setAttribute('data-theme', savedTheme);
+  themeToggle.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+  themeToggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('safarium-theme', next);
+    themeToggle.textContent = next === 'dark' ? '🌙' : '☀️';
+  });
+
+  // Back to top
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
