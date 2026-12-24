@@ -1,6 +1,6 @@
 ; Inno Setup script for Safarium
 #define MyAppName "Safarium"
-#define MyAppVersion "beta 0.5.0"
+#define MyAppVersion "1.0.0 stable"
 #define MyAppPublisher "alisafri1392sz_sys"
 #define MyAppExeName "Safarium.exe"
 

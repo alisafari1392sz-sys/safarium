@@ -1,21 +1,31 @@
 import sys
 
-# ⚠️ حیاتی: QtWebEngineWidgets باید قبل از QApplication import شود
 import PyQt6.QtWebEngineWidgets  # noqa: F401
 
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtGui import QIcon
 
+from crash_handler import install_crash_handler
 from splash import SplashScreen
+from updater import check_for_updates_blocking
+
+APP_VERSION = "0.0.1"
 
 
 def main():
+    install_crash_handler()
+
     app = QApplication(sys.argv)
     app.setApplicationName("Safarium")
+    app.setApplicationVersion(APP_VERSION)
     app.setOrganizationName("Safarium")
     app.setWindowIcon(QIcon("icon.ico"))
 
-    # صفحه راه‌انداز
+    # ⚡ بررسی آپدیت قبل از ساخت پنجره اصلی
+    # اگر آپدیت نصب شد، برنامه بسته می‌شود
+    if check_for_updates_blocking(APP_VERSION, silent=True):
+        sys.exit(0)
+
     splash = SplashScreen()
     splash.show()
     app.processEvents()
@@ -23,7 +33,6 @@ def main():
     splash.set_progress(20, "Safarium در حال بارگذاری...")
     app.processEvents()
 
-    # پیش‌گرم کردن Qt (منابع تم/فونت)
     from PyQt6.QtWidgets import QMenu
     _m = QMenu()
     _m.show()
@@ -33,7 +42,6 @@ def main():
     splash.set_progress(50, "راه‌اندازی موتور رندر...")
     app.processEvents()
 
-    # مقداردهی اولیه WebEngine (فرآیند Chromium در پس‌زمینه)
     from PyQt6.QtWebEngineCore import QWebEngineProfile
     _profile = QWebEngineProfile.defaultProfile()
     app.processEvents()
@@ -41,17 +49,18 @@ def main():
     splash.set_progress(80, "ساخت پنجره مرورگر...")
     app.processEvents()
 
-    # ساخت پنجره اصلی
-    from browser import BrowserWindow
-    window = BrowserWindow()
+    if "--incognito" in sys.argv:
+        from incognito import IncognitoBrowserWindow
+        window = IncognitoBrowserWindow()
+    else:
+        from browser import BrowserWindow
+        window = BrowserWindow()
 
     splash.set_progress(100, "آماده!")
     app.processEvents()
 
-    # نمایش پنجره و بستن splash
     window.show()
     splash.finish(window)
-
     sys.exit(app.exec())
 
 
